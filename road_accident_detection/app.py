@@ -22,6 +22,9 @@ from reports.pdf_generator import generate_incident_pdf
 
 app = Flask(__name__)
 
+# Force initialize database schema on startup (ensures DB exists under WSGI/Gunicorn)
+init_db()
+
 # System Configurations
 app.config['UPLOAD_FOLDER'] = config.UPLOAD_FOLDER
 app.config['MAX_CONTENT_LENGTH'] = 100 * 1024 * 1024 # 100 MB max video size
