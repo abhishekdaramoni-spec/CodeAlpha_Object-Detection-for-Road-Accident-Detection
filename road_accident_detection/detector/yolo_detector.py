@@ -14,8 +14,12 @@ class YoloDetector:
         self.conf_threshold = conf_threshold
         
         # Load the model
-        print(f"Loading YOLOv8 model from {self.model_path}...")
-        self.model = YOLO(self.model_path)
+        if not os.path.exists(self.model_path):
+            print(f"Local weights not found at {self.model_path}. Downloading standard model 'yolov8n.pt'...")
+            self.model = YOLO('yolov8n.pt')
+        else:
+            print(f"Loading YOLOv8 model from {self.model_path}...")
+            self.model = YOLO(self.model_path)
         print("YOLOv8 model loaded successfully.")
 
     def _calculate_iou(self, box1, box2):

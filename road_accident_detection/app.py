@@ -395,7 +395,12 @@ def settings_page():
 @app.route('/video_feed')
 def video_feed():
     """Route serving multipart camera frame streams."""
-    return Response(generate_frames(), mimetype='multipart/x-mixed-replace; boundary=frame')
+    response = Response(generate_frames(), mimetype='multipart/x-mixed-replace; boundary=frame')
+    response.headers['X-Accel-Buffering'] = 'no'
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
 
 @app.route('/set_source_webcam')
 def set_source_webcam():
@@ -567,5 +572,6 @@ if __name__ == '__main__':
     # Force initialize database schema
     init_db()
     
-    # Run server locally on port 5000
-    app.run(host='0.0.0.0', port=5000, debug=True, use_reloader=False)
+    # Run server dynamically on configured port (Render compatibility)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=True, use_reloader=False)
