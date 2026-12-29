@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Database
+*.db
+
+# Generated incident files
+road_accident_detection/static/incidents/*
+road_accident_detection/static/uploads/*
