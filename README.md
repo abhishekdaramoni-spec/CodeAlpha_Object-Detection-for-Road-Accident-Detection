@@ -1,4 +1,9 @@
 # RADAR AI: Road Accident Detection and Emergency Alert System
+## 🌐 Live Demo
+
+[Open Accident Detection Dashboard](https://object-detection-for-road-accident.onrender.com/dashboard)
+
+The project is deployed on Render.
 
 RADAR AI is a complete, production-ready traffic monitoring, accident detection, and emergency alert system. It combines state-of-the-art computer vision models (Ultralytics YOLOv8 Nano) with advanced multi-object tracking (Deep SORT) and a custom physics-based kinematics analysis engine to identify road accidents (collisions, sudden stops, pedestrian falls, motionless victims) in real time. 
 
